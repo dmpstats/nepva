@@ -5,7 +5,7 @@ base_case <- list(
   model.demostoch = FALSE,
   model.dd = "nodd",
   model.prodmax = TRUE,
-  mbs = 1, # errored NULL
+  mbs = 1,
   afb = 4,
   npop = 1,
   nscen = 2,
@@ -33,9 +33,9 @@ base_case <- list(
   impacts.year.end = 2049, # errored with c(2025, 2025)
   impacts.scennames = c("scen_a", "scen_b"),
   impacts.matchscens = FALSE,
-  impacts.survadult.mean = c(0.01, 0.02),
-  impacts.survimmat.mean = c(0.01, 0.02),
-  impacts.prod.mean = c(0), # errored with NULL
+  impacts.survadult.mean = 0.01,
+  impacts.survimmat.mean = 0.02,
+  #impacts.prod.mean = c(0), # errored with defaultNULL
   output.agetype = "breeding.adults",
   output.year.start = 2020,
   output.year.end = 2060,
@@ -70,13 +70,18 @@ variants <- list(
     inipop.immatvals = c(100, 100, 100, 100),
     output.agetype = "age.separated",
     silent = FALSE
+  ),
+  impact_split_pops = list(
+    impacts.splitpops = FALSE,
+    impacts.survadult.mean = c(0.01, 0.02),
+    impacts.survimmat.mean = c(0.03, 0.04)
   )
 )
 
 
 
 # base case
-do.call(nepva.simplescenarios)
+do.call(nepva.simplescenarios, base_case)
 
 
 # stochastic
@@ -130,3 +135,10 @@ out |>
    Year %in% c(2020, 2021)
   ) |>
   dplyr::arrange("Year", "Age")
+
+
+# impact split across subpopulations
+do.call(
+  nepva.simplescenarios,
+  modifyList(base_case, variants$impact_split_pops)
+)

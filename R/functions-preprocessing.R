@@ -310,6 +310,12 @@ nepva.preprocess <- function(inputs, demomods){
 
   ## if(length(inputs$impacts.prod.mean) > (length(ids) * length(idp))){ browser() }
 
+  # impacts.prod.mean: take default input NULL as 0, otherwise will cause error below
+  # create.impactmat()
+  if(is.null(inputs$impacts.prod.mean)){
+    inputs$impacts.prod.mean <- matrix(0, nrow = length(ids), ncol = length(idp))
+  }
+
   if(inputs$baseonly){ inputs$impacts.relative <- TRUE } ## added v4.17
 
   inputs$impacts.demochange.mean <- create.impactmat(prod = inputs$impacts.prod.mean,
