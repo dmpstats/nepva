@@ -417,7 +417,7 @@ getsurvdefaults <- function(dat, ref, age.lo, age.hi){
 #' @export
 
 nepva.fullrun <- function(model.envstoch = "deterministic", model.demostoch = FALSE,
-                      trans.dd = FALSE, model.dd = "nodd", model.prodmax = TRUE, mbs = NULL, afb,
+                      trans.dd = FALSE, model.dd = "nodd", model.prodmax = TRUE, mbs, afb,
                       npop = 1, nscen = 0, include.baseline = TRUE, nburn = 0,
                       sim.n = 1000, sim.seed = NULL,
                       demobase.specify.as.params = TRUE,
