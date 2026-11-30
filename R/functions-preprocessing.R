@@ -284,8 +284,6 @@ nepva.preprocess <- function(inputs, demomods){
 
   inputs$inipop.counts <- inipop.counts
 
-  inputs$inipop.inputformat <- inputs$inipop.splitimmat <- NULL
-
   inputs$demobase.specify.as.params <- NULL
 
   ## ############################################

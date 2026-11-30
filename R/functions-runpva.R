@@ -77,7 +77,8 @@ nepva.sim <- function(fn.sim.con, fn.sim.unc, ddfn,
                       model.demostoch, model.prodmax, afb, mbs,
                       npop, nscen, sim.n, sim.seed,
                       year.first, nburn,
-                      inipop.years, inipop.counts,
+                      inipop.inputformat, inipop.vals,
+                      inipop.years, inipop.counts, inipop.splitimmat,
                       demobase.ests, demobase.cormat, demobase.bskippc,
                       impacts.year.start, impacts.year.end,
                       impacts.scennames, impacts.matchscens,
@@ -263,11 +264,18 @@ nepva.sim <- function(fn.sim.con, fn.sim.unc, ddfn,
 
   ## ####################
 
-  if(nburn < 1){ ## no burn-in in this case
+  if(nburn < 1 || inipop.splitimmat){ ## no burn-in in this case
 
     inipop.newcounts <- inipop.origcounts
 
     nbyage.burned <- NULL
+
+    if(! silent){
+      if(inipop.splitimmat){
+        print.noquote("-------------------------------------------------")
+        print.noquote("Skipping burn-in: immature-age counts supplied")
+      }
+    }
   }
   else{ ## do use a burn-in, of length "nburn" years
 
@@ -286,26 +294,42 @@ nepva.sim <- function(fn.sim.con, fn.sim.unc, ddfn,
 
     ## Run burn-in: a baseline-only run of the Leslie matrix models, for "nburn.adj" years
 
-    nbyage.burned <- leslie.calcs(npop = npop, nyears = nburn.adj, na = na,
-                               inipop.counts = inipop.origcounts, inipop.relyears = inipop.relyears,
-                               demobase.ests = demobase.ests,
-                               ddfn = ddfn, fn.sim.con = fn.sim.con, fn.sim.unc = fn.sim.unc,
-                               model.demostoch = model.demostoch, model.prodmax = model.prodmax,
-                               ru.base = ru.base,
-                               sim.bskippc = sim.bskippc,
-                               sim.n = sim.n, afb = afb, mbs = mbs, noround = noround,
-                               nscen = 1, impacts.relyears = 10000:10001,
-                               impacts.demochange = NULL, impacts.abschange = NULL,
-                               impacts.infillpops = NULL, impacts.infillages = NULL,
-                               silent = silent)
+    nbyage.burned <- leslie.calcs(
+      npop = npop,
+      nyears = nburn.adj,
+      na = na,
+      inipop.counts = inipop.origcounts,
+      inipop.relyears = inipop.relyears,
+      demobase.ests = demobase.ests,
+      ddfn = ddfn,
+      fn.sim.con = fn.sim.con,
+      fn.sim.unc = fn.sim.unc,
+      model.demostoch = model.demostoch,
+      model.prodmax = model.prodmax,
+      ru.base = ru.base,
+      sim.bskippc = sim.bskippc,
+      sim.n = sim.n,
+      afb = afb,
+      mbs = mbs,
+      noround = noround,
+      nscen = 1,
+      impacts.relyears = 10000:10001,
+      impacts.demochange = NULL,
+      impacts.abschange = NULL,
+      impacts.infillpops = NULL,
+      impacts.infillages = NULL,
+      silent = silent
+    )
 
-    ## Total initial population size for each subpopulation:
 
-    inipop.totals <- apply(inipop.counts, 2, sum)
+    ## Use age structure from burn-in to create age-specific initial counts.
 
-    ## Use output from burn-in to create age-specific initial counts:
+    inipop.newcounts <- inits.burned(
+      nbyage.burned = nbyage.burned,
+      inipop.inputformat = inipop.inputformat,
+      inipop.vals = inipop.vals
+    )
 
-    inipop.newcounts <- inits.burned(nbyage.burned = nbyage.burned, inipop.totals = inipop.totals)
   }
 
   ## #########################################
@@ -664,7 +688,7 @@ leslie.calcs <- function(npop, nyears, na, inipop.counts, inipop.relyears,
 #' @title Calculate initial population sizes for a "full" run of the Leslie matrix
 #'   PVA, based on outputs from a burn-in PVA
 ## ############################################################################
-## Created 12 August 2019, last modified 12 August 2019
+## Created 12 August 2019, last modified 30 November 2026
 ## ############################################################################
 #' @param nbyage.burned Number of birds in a baseline simulation for a burn-in period.
 #'   An array of dimension [nscen, npop, nburn.adj, sim.n, na], where
@@ -673,15 +697,27 @@ leslie.calcs <- function(npop, nyears, na, inipop.counts, inipop.relyears,
 #'     'nburn.adj' = number of years in burn-in period
 #'     'sim.n' = number of simulation runs
 #'     'na' = number of age classes within Leslie matrix model
-#' @param inipop.totals Total initial population size (summed across all ages);
-#'     a vector of length 'npop', containing one (integer) value for each subpopulation
+#' @param inipop.vals Initial population size for each subpopulation, of the type given by
+#'   "inipop.inputformat"; a vector of length 'npop' containing one (integer) value for
+#'   each subpopulation. The burn-in proportional age structure is converted to counts so
+#'   that, for each subpopulation, either the total across ages ("all.individuals") or
+#'   the number in the final (breeding adult) age class ("breeding.adults" and
+#'   "breeding.pairs") matches this value.
+#' @param inipop.inputformat How the initial population sizes in "inipop.vals" are
+#'   specified. One of "breeding.adults", "breeding.pairs" or "all.individuals".
 ## ############################################################################
 #' @return An array of dimension [na, sim.n, npop], containing the initial population
 #'     sizes for each age class, in each simulation, in each subpopulation
 ## ############################################################################
 #' @export
 
-inits.burned <- function(nbyage.burned, inipop.totals){
+inits.burned <- function(
+  nbyage.burned,
+  inipop.vals,
+  inipop.inputformat = c("breeding.adults", "breeding.pairs", "all.individuals")
+) {
+
+  inipop.inputformat <- match.arg(inipop.inputformat)
 
   ## ########################################
   ## Extract dimensions
@@ -698,28 +734,77 @@ inits.burned <- function(nbyage.burned, inipop.totals){
   ## Simulated number of birds in each combination age class, subpopulation and simulation run,
   ##   in the final year of the burn-in period
 
-  nbyage.burn <- apply(nbyage.burned[1,,nburn.adj,,,drop=FALSE], c(2,4,5), unique)
+  nbyage.burn <- apply(
+    nbyage.burned[1, , nburn.adj, , , drop = FALSE],
+    c(2, 4, 5),
+    unique
+  )
 
   ## ########################################
   ## If there are zero values during the burn-in then it cannot be used to fix the age structure
 
-  if(any(nbyage.burn == 0)){ stop("Error! Zero values during burn-in...") } ## Version 4.4: error message updated
+  if (any(nbyage.burn == 0)) {
+    stop("Error! Zero values during burn-in...")
+  } ## Version 4.4: error message updated
 
   ## ########################################
   ## Calculate proportion of birds in each age class, for each subpopulation and simulation run
 
-  pbyage.burn <- apply(nbyage.burn, 1:2, function(x){x/sum(x)})
+  pbyage.burn <- apply(nbyage.burn, 1:2, function(x) {
+    x / sum(x)
+  })
 
   ## ########################################
-  ## Multiply these by total initial counts for each subpopulation, in order to obtain age-specific
-  ##  initial counts
+  ## Rescale the burn-in age proportions to preserve the total or adult count specified in input
 
   out <- array(dim = c(na, sim.n, npop))
 
-  for(i in 1:npop){ for(z in 1:sim.n){
+  if (inipop.inputformat == "all.individuals") {
 
-    out[,z,i] <- round(inipop.totals[i] * pbyage.burn[,i,z])
-  }}
+    # specified input is total number of individuals, for each subpopulation
+    total <- inipop.vals
+
+    for (i in 1:npop) {
+
+      for (z in 1:sim.n) {
+
+        ## Largest-remainder rounding preserves the total while assigning whole birds.
+        quota <- total[i] * pbyage.burn[, i, z]
+        counts <- floor(quota)
+
+        remaining <- total[i] - sum(counts)
+        if (remaining > 0) {
+          ## Give one bird to each class with the largest remainder; break ties by age order.
+          largest <- order(quota - counts, decreasing = TRUE)[seq_len(remaining)]
+          counts[largest] <- counts[largest] + 1
+        }
+
+        out[, z, i] <- counts
+
+      }
+    }
+  } else {
+
+    # input specified in terms of breeders (by subpopulation)
+    if (inipop.inputformat == "breeding.adults") {
+      breeders <- inipop.vals
+    }
+
+    # input specified in terms of breeding pairs - double it to get number of breeders
+    if (inipop.inputformat == "breeding.pairs") {
+      breeders <- inipop.vals * 2
+    }
+
+    ## take adult breeders (last age class) as the reference to preserve its count,
+    # forcing consistency with the input specification.
+    for (i in 1:npop) {
+      for (z in 1:sim.n) {
+        out[, z, i] <- round(
+          breeders[i] * pbyage.burn[, i, z] / pbyage.burn[na, i, z]
+        )
+      }
+    }
+  }
 
   ## ########################################
 

@@ -5,7 +5,7 @@
 \title{Calculate initial population sizes for a "full" run of the Leslie matrix
   PVA, based on outputs from a burn-in PVA}
 \usage{
-inits.burned(nbyage.burned, inipop.totals)
+inits.burned(nbyage.burned, inipop.counts, input_format = c("adults", "all"))
 }
 \arguments{
 \item{nbyage.burned}{Number of birds in a baseline simulation for a burn-in period.

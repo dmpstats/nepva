@@ -21,6 +21,7 @@ nepva.sim(
   nburn,
   inipop.years,
   inipop.counts,
+  inipop.splitimmat,
   demobase.ests,
   demobase.cormat,
   demobase.bskippc,
@@ -83,6 +84,10 @@ considered. A vector of positive integers, of length equal to the value of "npop
 
 \item{inipop.counts}{Initial counts; a matrix of dimension [na, npop], where "na = afb + 1"
 is the number of ages}
+
+\item{inipop.splitimmat}{Should separate initial populations size be specified for each immature age?
+If "inipop.splitimmat = FALSE" then the allocation of individuals from "inipop.vals" to individual ages is determined
+using the stable age structure.}
 
 \item{demobase.cormat}{Correlation between baseline demographic rates.
 A matrix, of dimension [nrow(demobase.ests),nrow(demobase.ests)].
