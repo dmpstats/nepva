@@ -32,7 +32,7 @@ base_case <- list(
   impacts.year.start = 2025, # errored with c(2025, 2025)
   impacts.year.end = 2049, # errored with c(2025, 2025)
   impacts.scennames = c("scen_a", "scen_b"),
-  impacts.matchscens = FALSE,
+  impacts.matchscens = TRUE,
   impacts.survadult.mean = 0.01,
   impacts.survimmat.mean = 0.02,
   #impacts.prod.mean = c(0), # errored with defaultNULL
@@ -75,6 +75,11 @@ variants <- list(
     impacts.splitpops = FALSE,
     impacts.survadult.mean = c(0.01, 0.02),
     impacts.survimmat.mean = c(0.03, 0.04)
+  ),
+  ghost_impact_stoch = list(
+    model.envstoch = "betagamma",
+    impacts.survadult.mean = 0,
+    impacts.survimmat.mean = 0
   )
 )
 
@@ -142,3 +147,12 @@ do.call(
   nepva.simplescenarios,
   modifyList(base_case, variants$impact_split_pops)
 )
+
+# ghost impact
+do.call(
+  nepva.simplescenarios,
+  modifyList(base_case, variants$ghost_impact_stoch)
+) |>
+  dplyr::filter(
+    Year > 2025
+  )
