@@ -487,8 +487,9 @@ nepva.fullrun <- function(model.envstoch = "deterministic", model.demostoch = FA
 ## ############################################################################
 #' @export
 
-nepva.simplescenarios <- function(model.envstoch = "deterministic", model.demostoch = FALSE,
-                      model.dd = "nodd", model.prodmax = TRUE, mbs = NULL, afb,
+nepva.simplescenarios <- function(model.envstoch = "deterministic",
+                      model.demostoch = FALSE,
+                      model.dd = "nodd", model.prodmax = TRUE, mbs, afb,
                       npop = 1, nscen = 0, sim.n = 1000, nburn, sim.seed = NULL,
                       demobase.specify.as.params,
                       demobase.splitpops = FALSE, demobase.splitimmat = FALSE,
