@@ -19,6 +19,8 @@ nepva.sim(
   sim.seed,
   year.first,
   nburn,
+  inipop.inputformat,
+  inipop.vals,
   inipop.years,
   inipop.counts,
   inipop.splitimmat,
@@ -78,6 +80,13 @@ and "scen.sds = NULL") then the value of "sim.n" is ignored, and a single simula
 be NULL (the default) then the seed is selected automatically.}
 
 \item{nburn}{Number of years to use for burn-in; a non-negative integer. If zero no burn-in period is used.}
+
+\item{inipop.inputformat}{Will the user specify the initial overall population sizes as number of breeding adults
+("inipop.inputformat = 'nbadults'), number of breeding pairs ("inipop.inputformat = 'nbpairs'") or
+total number of individuals of all ages ("inipop.inputformat = 'allindivs'")?}
+
+\item{inipop.vals}{Initial overall population size, of type given by "inipop.inputformat",
+for each subpopulation be considered. A vector of numeric values, of length equal to the value of "npop".}
 
 \item{inipop.years}{Years associated with the initial populations sizes, for each population to be
 considered. A vector of positive integers, of length equal to the value of "npop".}

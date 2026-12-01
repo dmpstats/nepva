@@ -5,7 +5,11 @@
 \title{Calculate initial population sizes for a "full" run of the Leslie matrix
   PVA, based on outputs from a burn-in PVA}
 \usage{
-inits.burned(nbyage.burned, inipop.counts, input_format = c("adults", "all"))
+inits.burned(
+  nbyage.burned,
+  inipop.vals,
+  inipop.inputformat = c("breeding.adults", "breeding.pairs", "all.individuals")
+)
 }
 \arguments{
 \item{nbyage.burned}{Number of birds in a baseline simulation for a burn-in period.
@@ -16,8 +20,15 @@ An array of dimension [nscen, npop, nburn.adj, sim.n, na], where
   'sim.n' = number of simulation runs
   'na' = number of age classes within Leslie matrix model}
 
-\item{inipop.totals}{Total initial population size (summed across all ages);
-a vector of length 'npop', containing one (integer) value for each subpopulation}
+\item{inipop.vals}{Initial population size for each subpopulation, of the type given by
+"inipop.inputformat"; a vector of length 'npop' containing one (integer) value for
+each subpopulation. The burn-in proportional age structure is converted to counts so
+that, for each subpopulation, either the total across ages ("all.individuals") or
+the number in the final (breeding adult) age class ("breeding.adults" and
+"breeding.pairs") matches this value.}
+
+\item{inipop.inputformat}{How the initial population sizes in "inipop.vals" are
+specified. One of "breeding.adults", "breeding.pairs" or "all.individuals".}
 }
 \value{
 An array of dimension [na, sim.n, npop], containing the initial population

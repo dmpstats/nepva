@@ -10,7 +10,7 @@ nepva.simplescenarios(
   model.demostoch = FALSE,
   model.dd = "nodd",
   model.prodmax = TRUE,
-  mbs = NULL,
+  mbs,
   afb,
   npop = 1,
   nscen = 0,
