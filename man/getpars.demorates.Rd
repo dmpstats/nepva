@@ -20,7 +20,7 @@ elements of "demomods", and do not need to be directly specified from the user.}
 \item{model.prodmax}{Should productivity be values be constrained to be less than or equal to
 "max.brood.size"? A logical value (TRUE/FALSE).}
 
-\item{mbs}{Maximum brood size. A single numeric value (positive integer).}
+\item{mbs}{Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".}
 }
 \value{
 Parameter estimates associated with each demographic rate. A matrix of dimension [amax+2,np],

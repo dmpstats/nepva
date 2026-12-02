@@ -48,7 +48,7 @@ Options are currently: "none" (density independent model), "linear" or "loglinea
 \item{model.prodmax}{Should productivity be values be constrained to be less than or equal to
 "max.brood.size"? A logical value (TRUE/FALSE).}
 
-\item{mbs}{Maximum brood size. A single numeric value (positive integer).}
+\item{mbs}{Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".}
 
 \item{afb}{Age at first breeding. A single numeric value (positive integer). Individuals are assumed to begin
 breeding at age "afb". Adult survival rates are also assumed to apply for ages above "afb",

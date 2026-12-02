@@ -19,6 +19,8 @@ nepva.sim(
   sim.seed,
   year.first,
   nburn,
+  inipop.inputformat,
+  inipop.vals,
   inipop.years,
   inipop.counts,
   inipop.splitimmat,
@@ -59,7 +61,7 @@ nepva.sim(
 breeding at age "afb". Adult survival rates are also assumed to apply for ages above "afb",
 and immature survival rates for ages from 0 to "afb".}
 
-\item{mbs}{Maximum brood size. A single numeric value (positive integer).}
+\item{mbs}{Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".}
 
 \item{npop}{Number of population to simulate; a postive integer. The default is one;
 if "npop > 1" then separate projections are produced for each population, and the
@@ -78,6 +80,13 @@ and "scen.sds = NULL") then the value of "sim.n" is ignored, and a single simula
 be NULL (the default) then the seed is selected automatically.}
 
 \item{nburn}{Number of years to use for burn-in; a non-negative integer. If zero no burn-in period is used.}
+
+\item{inipop.inputformat}{Will the user specify the initial overall population sizes as number of breeding adults
+("inipop.inputformat = 'nbadults'), number of breeding pairs ("inipop.inputformat = 'nbpairs'") or
+total number of individuals of all ages ("inipop.inputformat = 'allindivs'")?}
+
+\item{inipop.vals}{Initial overall population size, of type given by "inipop.inputformat",
+for each subpopulation be considered. A vector of numeric values, of length equal to the value of "npop".}
 
 \item{inipop.years}{Years associated with the initial populations sizes, for each population to be
 considered. A vector of positive integers, of length equal to the value of "npop".}

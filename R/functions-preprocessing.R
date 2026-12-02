@@ -544,6 +544,7 @@ make.leslie.matrix <- function(demorates, afb){
 #' @export
 getpars.demorates <- function(demorates.smy, modelfns, model.prodmax, mbs = NULL){
 
+
     ## ###################################
     ## Number of demographic rates: equal to "amax + 2"
 
@@ -593,6 +594,10 @@ getpars.demorates <- function(demorates.smy, modelfns, model.prodmax, mbs = NULL
     ## Create estimates by moment matching - productivity
 
     if(model.prodmax){
+
+      if(is.null(mbs)) {
+        stop("mbs must be specified when model.prodmax is TRUE")
+      }
 
       ## Version 2.5: Added "1:2", as "ests" may now also contain dd columns
       ests[1,1:2] <- fn.mom.con(c(prod.mn / mbs, prod.sd / mbs))

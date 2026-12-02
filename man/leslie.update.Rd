@@ -60,7 +60,7 @@ length "sim.n"}
 breeding at age "afb". Adult survival rates are also assumed to apply for ages above "afb",
 and immature survival rates for ages from 0 to "afb".}
 
-\item{mbs}{Maximum brood size. A single numeric value (positive integer).}
+\item{mbs}{Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".}
 
 \item{sim.n}{Number of simulations. An integer.}
 }
