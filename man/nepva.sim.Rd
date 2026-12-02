@@ -61,7 +61,7 @@ nepva.sim(
 breeding at age "afb". Adult survival rates are also assumed to apply for ages above "afb",
 and immature survival rates for ages from 0 to "afb".}
 
-\item{mbs}{Maximum brood size. A single numeric value (positive integer).}
+\item{mbs}{Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".}
 
 \item{npop}{Number of population to simulate; a postive integer. The default is one;
 if "npop > 1" then separate projections are produced for each population, and the

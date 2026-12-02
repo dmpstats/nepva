@@ -63,7 +63,7 @@ and "scen.sds = NULL") then the value of "sim.n" is ignored, and a single simula
 breeding at age "afb". Adult survival rates are also assumed to apply for ages above "afb",
 and immature survival rates for ages from 0 to "afb".}
 
-\item{mbs}{Maximum brood size. A single numeric value (positive integer).}
+\item{mbs}{Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".}
 
 \item{nscen}{Number of scenarios, *other than the baseline*, to consider; zero (in which case
 only the baseline is considered) or a positive integer. Outputs are produced for each

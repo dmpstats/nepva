@@ -5,7 +5,7 @@ base_case <- list(
   model.demostoch = FALSE,
   model.dd = "nodd",
   model.prodmax = TRUE,
-  mbs = 1,
+  mbs = NULL,
   afb = 4,
   npop = 1,
   nscen = 2,

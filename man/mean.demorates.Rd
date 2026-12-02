@@ -14,7 +14,7 @@ where "np" depends upon the parametric model chosen.}
 \item{model.prodmax}{Should productivity be values be constrained to be less than or equal to
 "max.brood.size"? A logical value (TRUE/FALSE).}
 
-\item{mbs}{Maximum brood size. A single numeric value (positive integer).}
+\item{mbs}{Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".}
 
 \item{popsize}{Previous population size; a non-negative integer. If "model.dd = 'nodd'" then "popsize"
 can be NULL.}

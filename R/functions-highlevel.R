@@ -271,7 +271,7 @@ getsurvdefaults <- function(dat, ref, age.lo, age.hi){
 #'    Options are currently: "none" (density independent model), "linear" or "loglinear". NEEDS TO BE UPDATED.
 #' @param model.prodmax Should productivity be values be constrained to be less than or equal to
 #'    "max.brood.size"? A logical value (TRUE/FALSE).
-#' @param mbs Maximum brood size. A single numeric value (positive integer).
+#' @param mbs Maximum brood size. A single numeric value (positive integer). Must be specified if "model.prodmax = TRUE".
 #' @param afb Age at first breeding. A single numeric value (positive integer). Individuals are assumed to begin
 #'    breeding at age "afb". Adult survival rates are also assumed to apply for ages above "afb",
 #'    and immature survival rates for ages from 0 to "afb".
@@ -417,7 +417,9 @@ getsurvdefaults <- function(dat, ref, age.lo, age.hi){
 #' @export
 
 nepva.fullrun <- function(model.envstoch = "deterministic", model.demostoch = FALSE,
-                      trans.dd = FALSE, model.dd = "nodd", model.prodmax = TRUE, mbs, afb,
+                      trans.dd = FALSE, model.dd = "nodd",
+                      model.prodmax = FALSE, mbs = NULL,
+                      afb,
                       npop = 1, nscen = 0, include.baseline = TRUE, nburn = 0,
                       sim.n = 1000, sim.seed = NULL,
                       demobase.specify.as.params = TRUE,
@@ -489,7 +491,7 @@ nepva.fullrun <- function(model.envstoch = "deterministic", model.demostoch = FA
 
 nepva.simplescenarios <- function(model.envstoch = "deterministic",
                       model.demostoch = FALSE,
-                      model.dd = "nodd", model.prodmax = TRUE, mbs, afb,
+                      model.dd = "nodd", model.prodmax = FALSE, mbs = NULL, afb,
                       npop = 1, nscen = 0, sim.n = 1000, nburn, sim.seed = NULL,
                       demobase.specify.as.params,
                       demobase.splitpops = FALSE, demobase.splitimmat = FALSE,
