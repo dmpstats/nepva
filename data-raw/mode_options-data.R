@@ -2,4 +2,4 @@
 
 modeoptions <- read.csv("R/Rpackage/ModeOptions.csv")
 
-usethis::use_data(modeoptions, overwrite = TRUE)
+usethis::use_data(modeoptions, internal = TRUE, overwrite = TRUE)

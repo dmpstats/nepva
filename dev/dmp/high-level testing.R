@@ -4,7 +4,7 @@ base_case <- list(
   model.envstoch = "deterministic", # "betagamma",
   model.demostoch = FALSE,
   model.dd = "nodd",
-  model.prodmax = TRUE,
+  model.prodmax = FALSE,
   mbs = NULL,
   afb = 4,
   npop = 1,
@@ -27,7 +27,7 @@ base_case <- list(
   inipop.vals = 1000,
   impacts.relative = TRUE,
   impacts.splitpops = FALSE,
-  impacts.splitimmat = TRUE,
+  impacts.splitimmat = FALSE,
   impacts.provideses = FALSE,
   impacts.year.start = 2025, # errored with c(2025, 2025)
   impacts.year.end = 2049, # errored with c(2025, 2025)
@@ -80,9 +80,18 @@ variants <- list(
     model.envstoch = "betagamma",
     impacts.survadult.mean = 0,
     impacts.survimmat.mean = 0
+  ),
+  invalid_adult_surv_sd = list(
+    model.envstoch = "betagamma",
+    demobase.survadult = data.frame(mean = 0.5, sd = 0.3)
+  ),
+  mbs_lt_prod = list(
+    model.envstoch = "betagamma",
+    demobase.prod = data.frame(mean = 2, sd = 0.5),
+    model.prodmax = TRUE,
+    mbs = 1
   )
 )
-
 
 
 # base case
@@ -156,3 +165,16 @@ do.call(
   dplyr::filter(
     Year > 2025
   )
+
+
+
+do.call(
+  nepva.simplescenarios,
+  modifyList(base_case, variants$invalid_adult_surv_sd)
+)
+
+# mbs less than prod
+do.call(
+  nepva.simplescenarios,
+  modifyList(base_case, variants$mbs_lt_prod)
+)
